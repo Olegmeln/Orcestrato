@@ -71,6 +71,7 @@ The current app includes the UI shell for this agent:
 - output mode
 
 Implementation notes for the next backend step are documented in [MVP-NOTES.md](./MVP-NOTES.md).
+Product handoff notes for continuing work are documented in [PROJECT-HANDOFF.md](./PROJECT-HANDOFF.md).
 
 ## Tech stack
 
