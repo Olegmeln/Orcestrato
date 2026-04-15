@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Desk</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="eyebrow">Operating Desk</p>
+          <h1>Market Desk</h1>
+          <p class="sidebar-copy">
+            Configurable operating environment for real estate market intelligence and agent workflows.
+          </p>
+        </div>
+
+        <section class="sidebar-section">
+          <p class="section-title">Industry</p>
+          <button class="nav-pill nav-pill-active" type="button">Real Estate</button>
+          <button class="nav-pill" type="button" disabled>Logistics</button>
+          <button class="nav-pill" type="button" disabled>Retail</button>
+        </section>
+
+        <section class="sidebar-section">
+          <p class="section-title">Workspace Focus</p>
+          <div id="dashboard-tabs" class="stack"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <p class="section-title">Active Lens</p>
+          <p id="lens-summary" class="muted-copy"></p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Real Estate Command Center</p>
+            <h2 id="workspace-title">Residential Snapshot</h2>
+            <p id="workspace-subtitle" class="muted-copy"></p>
+          </div>
+
+          <div class="header-actions">
+            <label class="field">
+              <span>Country</span>
+              <select id="country-select"></select>
+            </label>
+
+            <label class="field">
+              <span>Dashboard</span>
+              <select id="dashboard-select"></select>
+            </label>
+          </div>
+        </header>
+
+        <section class="hero-card">
+          <div>
+            <p class="section-title">Market Situation</p>
+            <h3 id="hero-headline"></h3>
+            <p id="hero-copy" class="hero-copy"></p>
+          </div>
+
+          <div class="hero-stat">
+            <p class="hero-label">Tracking Window</p>
+            <p id="tracking-window" class="hero-value"></p>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <div>
+              <p class="section-title">Core Indicators</p>
+              <p class="muted-copy">Pick the minimum operating set for each market or use-case.</p>
+            </div>
+          </div>
+          <div id="metric-grid" class="metric-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-title">Market Breakdown</p>
+              <p class="muted-copy">Essential real-estate measures for the selected country and dashboard.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Indicator</th>
+                  <th>Value</th>
+                  <th>Why it matters</th>
+                </tr>
+              </thead>
+              <tbody id="metric-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <aside class="agent-rail">
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-title">Agents</p>
+              <p class="muted-copy">Initial operating layer for AI workflows.</p>
+            </div>
+          </div>
+
+          <article class="agent-card agent-card-active">
+            <div class="agent-topline">
+              <h3>Browser Reader</h3>
+              <span class="status-badge">MVP</span>
+            </div>
+            <p class="agent-copy">
+              Reads listing portals, agency sites, government releases, and market reports to populate the desk.
+            </p>
+            <ul class="flat-list">
+              <li>Open a target website or source list</li>
+              <li>Capture pricing, demand, supply, and listing density signals</li>
+              <li>Return structured notes for analyst review</li>
+            </ul>
+          </article>
+
+          <article class="agent-card">
+            <div class="agent-topline">
+              <h3>Pipeline</h3>
+              <span class="status-badge muted">Next</span>
+            </div>
+            <p class="agent-copy">
+              Source queue, extraction rules, and output schema for market monitoring runs.
+            </p>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-title">Reader Setup</p>
+              <p class="muted-copy">MVP spec for the first browser-driven agent.</p>
+            </div>
+          </div>
+
+          <form id="agent-form" class="stack">
+            <label class="field">
+              <span>Objective</span>
+              <input
+                id="agent-objective"
+                type="text"
+                value="Scan residential listing and research sources for pricing and demand signals"
+              />
+            </label>
+
+            <label class="field">
+              <span>Sources</span>
+              <textarea
+                id="agent-sources"
+                rows="6"
+              >Government statistics portals
+Local listing aggregators
+Brokerage market reports
+Central bank / macro releases</textarea>
+            </label>
+
+            <label class="field">
+              <span>Output</span>
+              <select id="agent-output">
+                <option value="brief">Analyst brief</option>
+                <option value="table">Structured table</option>
+                <option value="alerts">Alert feed</option>
+              </select>
+            </label>
+          </form>
+
+          <div class="agent-spec">
+            <p class="section-title">Planned MVP behavior</p>
+            <div id="agent-summary" class="muted-copy"></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+  </html>
